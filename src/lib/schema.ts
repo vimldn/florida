@@ -35,6 +35,8 @@ export function businessSchema() {
     "@id": BUSINESS_ID,
     name: site.businessName,
     url: site.url,
+    logo: `${site.url}/logo-mark.png`,
+    image: `${site.url}/logo-full.png`,
     telephone: site.phone,
     email: site.email,
     priceRange: site.priceRange,

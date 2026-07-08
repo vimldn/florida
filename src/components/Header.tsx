@@ -12,8 +12,17 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Link href="/" className="text-lg font-extrabold leading-tight text-slate-900 sm:text-xl">
-          {site.businessName}
+        <Link href="/" className="flex items-center gap-2.5" aria-label={`${site.businessName} home`}>
+          <img
+            src="/logo-mark.png"
+            alt=""
+            width={40}
+            height={40}
+            className="h-10 w-10 shrink-0"
+          />
+          <span className="text-lg font-extrabold leading-tight text-slate-900 sm:text-xl">
+            {site.businessName}
+          </span>
         </Link>
 
         {/* Desktop nav */}
