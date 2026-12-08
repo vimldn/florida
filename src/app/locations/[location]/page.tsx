@@ -15,9 +15,10 @@ export function generateStaticParams() {
   return locationSlugs.map((location) => ({ location }));
 }
 
-type Params = { params: { location: string } };
+type Params = { params: Promise<{ location: string }> };
 
-export function generateMetadata({ params }: Params): Metadata {
+export async function generateMetadata({ params: paramsPromise }: Params): Promise<Metadata> {
+  const params = await paramsPromise;
   const l = getLocation(params.location);
   if (!l) return {};
   return {
@@ -27,7 +28,8 @@ export function generateMetadata({ params }: Params): Metadata {
   };
 }
 
-export default function LocationPage({ params }: Params) {
+export default async function LocationPage({ params: paramsPromise }: Params) {
+  const params = await paramsPromise;
   const location = getLocation(params.location);
   if (!location) notFound();
 
